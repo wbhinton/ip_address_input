@@ -28,41 +28,41 @@ jobs:
           VERSION=${GITHUB_REF_NAME#v}
           echo "VERSION=$VERSION" >> $GITHUB_ENV
 
-      - name: Update version in pubspec.yaml
+      - name: Update version and CHANGELOG on default branch and push
         run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          
+          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+          
+          # Checkout the default branch to avoid detached HEAD pushes
+          git checkout $DEFAULT_BRANCH
+          
+          # Apply the version update in pubspec.yaml
           sed -i "s/^version: .*/version: ${{ env.VERSION }}/" pubspec.yaml
 
-      - name: Update CHANGELOG.md
-        run: |
-          # Find the second most recent tag (which would be the previous tag)
+          # Generate the release notes in CHANGELOG.md
           PREV_TAG=$(git tag --sort=-v:refname | grep -E '^v[0-9]+' | sed -n '2p')
           
           echo "## ${{ env.VERSION }}" > NEW_CHANGELOG.md
           echo "" >> NEW_CHANGELOG.md
           
           if [ -n "$PREV_TAG" ]; then
-            echo "Commits since $PREV_TAG:"
             git log --pretty=format:"* %s" "$PREV_TAG"..HEAD >> NEW_CHANGELOG.md
           else
-            echo "Initial release or no previous tag found. Commits:"
             git log --pretty=format:"* %s" HEAD >> NEW_CHANGELOG.md
           fi
           
           echo "" >> NEW_CHANGELOG.md
           echo "" >> NEW_CHANGELOG.md
           
-          # Append the old changelog contents
           cat CHANGELOG.md >> NEW_CHANGELOG.md
           mv NEW_CHANGELOG.md CHANGELOG.md
 
-      - name: Commit and push updates to default branch
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          # Commit and push back to main branch
           git add pubspec.yaml CHANGELOG.md
           git commit -m "chore: release version ${{ env.VERSION }} [skip ci]" || echo "No changes to commit"
-          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
-          git push origin HEAD:$DEFAULT_BRANCH
+          git push origin $DEFAULT_BRANCH
 
       - name: Publish to pub.dev
         run: flutter pub publish --force
