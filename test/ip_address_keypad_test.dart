@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ip_address_input/ip_address_input.dart';
+import 'package:ip_address_keypad/ip_address_keypad.dart';
 
 void main() {
   testWidgets('IpAddressInput renders correctly with default values', (
@@ -62,4 +62,26 @@ void main() {
       expect(completedIp, '192.168.4.1');
     },
   );
+
+  testWidgets('IpAddressInput renders dynamically in landscape orientation', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 400);
+    tester.view.devicePixelRatio = 1.0;
+
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: IpAddressInput(onCompleted: (_) {})),
+      ),
+    );
+
+    // Verify Row widget exists (used for landscape layout)
+    expect(find.byType(Row), findsWidgets);
+    expect(find.text('AP MODE (10.0.0.1)'), findsOneWidget);
+  });
 }

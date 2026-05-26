@@ -107,134 +107,144 @@ class _IpAddressInputState extends State<IpAddressInput> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final mediaQuery = MediaQuery.of(context);
+    final isLandscape = mediaQuery.orientation == Orientation.landscape;
+
+    final Widget inputField = TextFormField(
+      controller: _controller,
+      readOnly: true,
+      showCursor: true,
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        letterSpacing: 1.2,
+      ),
+      decoration: InputDecoration(
+        hintText: widget.hintText,
+        prefixIcon: const Icon(Icons.dns_outlined),
+        suffixIcon: _controller.text.isNotEmpty
+            ? IconButton(
+                icon: const Icon(Icons.clear, size: 20),
+                onPressed: () {
+                  HapticFeedback.mediumImpact();
+                  setState(() {
+                    _controller.clear();
+                  });
+                  widget.onCompleted('');
+                },
+              )
+            : null,
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 12,
+        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(
+            color: theme.colorScheme.outline.withValues(alpha: 0.5),
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
+        ),
+      ),
+    );
+
+    final Widget keypadContainer = Container(
+      padding: EdgeInsets.all(isLandscape ? 8 : 12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: theme.colorScheme.outline.withValues(alpha: 0.2),
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (widget.showApModeButton) ...[
+            // Quick-link button for ExpressLRS Access Point mode IP
+            InkWell(
+              onTap: () {
+                HapticFeedback.mediumImpact();
+                setState(() {
+                  _controller.text = widget.apModeIpAddress;
+                });
+                widget.onCompleted(widget.apModeIpAddress);
+              },
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: isLandscape ? 4 : 8,
+                  horizontal: 16,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.wifi_tethering,
+                        size: 16,
+                        color: theme.colorScheme.secondary,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'AP MODE (${widget.apModeIpAddress})',
+                        style: TextStyle(
+                          color: theme.colorScheme.secondary,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: isLandscape ? 4 : 8),
+            const Divider(height: 1),
+            SizedBox(height: isLandscape ? 6 : 12),
+          ],
+
+          // Keypad Grid
+          _buildKeyboardGrid(theme),
+        ],
+      ),
+    );
+
+    if (isLandscape) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Left side: Keypad
+          Expanded(flex: 5, child: keypadContainer),
+          const SizedBox(width: 16),
+          // Right side: TextFormField
+          Expanded(flex: 6, child: inputField),
+        ],
+      );
+    }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // IP Address Text Field (Read-only to suppress system keyboard)
-        TextFormField(
-          controller: _controller,
-          readOnly: true,
-          showCursor: true,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
-          ),
-          decoration: InputDecoration(
-            hintText: widget.hintText,
-            prefixIcon: const Icon(Icons.dns_outlined),
-            suffixIcon: _controller.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear, size: 20),
-                    onPressed: () {
-                      HapticFeedback.mediumImpact();
-                      setState(() {
-                        _controller.clear();
-                      });
-                      widget.onCompleted('');
-                    },
-                  )
-                : null,
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 16,
-              horizontal: 12,
-            ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: theme.colorScheme.outline.withValues(alpha: 0.5),
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: theme.colorScheme.primary,
-                width: 2,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-
-        // Custom Numeric Keypad Container
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest.withValues(
-              alpha: 0.4,
-            ),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: theme.colorScheme.outline.withValues(alpha: 0.2),
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (widget.showApModeButton) ...[
-                // Quick-link button for ExpressLRS Access Point mode IP
-                InkWell(
-                  onTap: () {
-                    HapticFeedback.mediumImpact();
-                    setState(() {
-                      _controller.text = widget.apModeIpAddress;
-                    });
-                    widget.onCompleted(widget.apModeIpAddress);
-                  },
-                  borderRadius: BorderRadius.circular(8),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 16,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.wifi_tethering,
-                          size: 16,
-                          color: theme.colorScheme.secondary,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'AP MODE (${widget.apModeIpAddress})',
-                          style: TextStyle(
-                            color: theme.colorScheme.secondary,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Divider(height: 1),
-                const SizedBox(height: 12),
-              ],
-
-              // Keypad Grid
-              _buildKeyboardGrid(theme),
-            ],
-          ),
-        ),
-      ],
+      children: [inputField, const SizedBox(height: 16), keypadContainer],
     );
   }
 
   Widget _buildKeyboardGrid(ThemeData theme) {
     final mediaQuery = MediaQuery.of(context);
     final isLandscape = mediaQuery.orientation == Orientation.landscape;
-    final double buttonHeight = isLandscape ? 44.0 : 54.0;
+    final double buttonHeight = isLandscape ? 38.0 : 54.0;
 
     Widget buildRow(List<Widget> children) {
       return Padding(
-        padding: const EdgeInsets.only(bottom: 8.0),
+        padding: EdgeInsets.only(bottom: isLandscape ? 4.0 : 8.0),
         child: Row(
           children: children.map((child) => Expanded(child: child)).toList(),
         ),

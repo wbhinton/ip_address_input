@@ -17,17 +17,17 @@ This package suppresses the native OS keyboard entirely, bypassing cross-platfor
 
 ## Getting Started
 
-Add `ip_address_input` to your `pubspec.yaml` file:
+Add `ip_address_keypad` to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  ip_address_input: ^1.0.0
+  ip_address_keypad: ^1.0.0
 ```
 
 Import it in your Dart code:
 
 ```dart
-import 'package:ip_address_input/ip_address_input.dart';
+import 'package:ip_address_keypad/ip_address_keypad.dart';
 ```
 
 ---
@@ -54,7 +54,7 @@ IpAddressInput(
 ## Additional Information
 
 ### Contributing
-Contributions and bug reports are welcome! Please open an issue or pull request at [github.com/wbhinton/ip_address_input](https://github.com/wbhinton/ip_address_input).
+Contributions and bug reports are welcome! Please open an issue or pull request at [github.com/wbhinton/ip_address_keypad](https://github.com/wbhinton/ip_address_keypad).
 
 ### License
 This package is open source and available under the terms of the MIT License.

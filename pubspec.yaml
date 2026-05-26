@@ -1,9 +1,9 @@
-name: ip_address_input
+name: ip_address_keypad
 description: "A custom inline numeric keypad and text field designed for seamless IPv4 address entry on both mobile and custom landscape form factors."
 version: 1.0.0
-homepage: https://github.com/wbhinton/ip_address_input
-repository: https://github.com/wbhinton/ip_address_input
-issue_tracker: https://github.com/wbhinton/ip_address_input/issues
+homepage: https://github.com/wbhinton/ip_address_keypad
+repository: https://github.com/wbhinton/ip_address_keypad
+issue_tracker: https://github.com/wbhinton/ip_address_keypad/issues
 
 environment:
   sdk: ^3.11.0
