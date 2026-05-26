@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ip_address_input/ip_address_input.dart';
+
+void main() {
+  testWidgets('IpAddressInput renders correctly with default values', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: IpAddressInput(
+            onCompleted: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    // Verify hint text is visible
+    expect(find.text('10.0.0.1'), findsOneWidget);
+    
+    // Verify AP Mode button is visible by default
+    expect(find.text('AP MODE (10.0.0.1)'), findsOneWidget);
+  });
+
+  testWidgets('IpAddressInput hides AP Mode button when showApModeButton is false', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: IpAddressInput(
+            onCompleted: (_) {},
+            showApModeButton: false,
+          ),
+        ),
+      ),
+    );
+
+    // Verify AP Mode button is not visible
+    expect(find.text('AP MODE (10.0.0.1)'), findsNothing);
+  });
+}
