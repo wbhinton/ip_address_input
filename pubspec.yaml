@@ -1,6 +1,6 @@
 name: ip_address_keypad
 description: "A custom inline numeric keypad and text field designed for seamless IPv4 address entry on both mobile and custom landscape form factors."
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/wbhinton/ip_address_keypad
 repository: https://github.com/wbhinton/ip_address_keypad
 issue_tracker: https://github.com/wbhinton/ip_address_keypad/issues
