@@ -1,13 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// A custom inline numeric keypad and text field designed for seamless IPv4 address entry.
+///
+/// This widget completely suppresses the native OS keyboard to provide a consistent
+/// numeric entry experience, bypassing locale-specific layout issues (such as missing
+/// decimal points in some regions) and adapting to portrait or landscape constraints.
 class IpAddressInput extends StatefulWidget {
+  /// Callback triggered whenever the input changes or the user completes an octet/action.
   final ValueChanged<String> onCompleted;
+
+  /// The hint text displayed in the IP address text field when it is empty.
+  /// Defaults to `'10.0.0.1'`.
   final String hintText;
+
+  /// The initial IP address string value to prepopulate the input field.
   final String? initialValue;
+
+  /// Toggles the visibility of the quick-link access point mode shortcut button.
+  /// Defaults to `true`.
   final bool showApModeButton;
+
+  /// The IP address that is automatically entered when tapping the AP Mode shortcut button.
+  /// Defaults to `'10.0.0.1'`.
   final String apModeIpAddress;
 
+  /// Creates an [IpAddressInput] widget.
   const IpAddressInput({
     required this.onCompleted,
     this.hintText = '10.0.0.1',
@@ -55,7 +73,9 @@ class _IpAddressInputState extends State<IpAddressInput> {
 
     if (value == '.') {
       // Prevent starting with a dot, double dots, or exceeding 3 dots (4 octets)
-      if (currentText.isNotEmpty && !currentText.endsWith('.') && segments.length < 4) {
+      if (currentText.isNotEmpty &&
+          !currentText.endsWith('.') &&
+          segments.length < 4) {
         setState(() {
           _controller.text = '$currentText.';
         });
@@ -87,7 +107,7 @@ class _IpAddressInputState extends State<IpAddressInput> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,17 +138,23 @@ class _IpAddressInputState extends State<IpAddressInput> {
                     },
                   )
                 : null,
-            contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 16,
+              horizontal: 12,
             ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
+              borderSide: BorderSide(
+                color: theme.colorScheme.outline.withValues(alpha: 0.5),
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
+              borderSide: BorderSide(
+                color: theme.colorScheme.primary,
+                width: 2,
+              ),
             ),
           ),
         ),
@@ -138,7 +164,9 @@ class _IpAddressInputState extends State<IpAddressInput> {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+            color: theme.colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.4,
+            ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: theme.colorScheme.outline.withValues(alpha: 0.2),
@@ -159,12 +187,19 @@ class _IpAddressInputState extends State<IpAddressInput> {
                   },
                   borderRadius: BorderRadius.circular(8),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 16,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.wifi_tethering, size: 16, color: theme.colorScheme.secondary),
+                        Icon(
+                          Icons.wifi_tethering,
+                          size: 16,
+                          color: theme.colorScheme.secondary,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           'AP MODE (${widget.apModeIpAddress})',
@@ -182,7 +217,7 @@ class _IpAddressInputState extends State<IpAddressInput> {
                 const Divider(height: 1),
                 const SizedBox(height: 12),
               ],
-              
+
               // Keypad Grid
               _buildKeyboardGrid(theme),
             ],
@@ -206,12 +241,21 @@ class _IpAddressInputState extends State<IpAddressInput> {
       );
     }
 
-    Widget makeButton(String label, {bool isBackspace = false, bool isAction = false}) {
+    Widget makeButton(
+      String label, {
+      bool isBackspace = false,
+      bool isAction = false,
+    }) {
       return SizedBox(
         height: buttonHeight,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4.0),
-          child: _buildKey(label, theme, isBackspace: isBackspace, isAction: isAction),
+          child: _buildKey(
+            label,
+            theme,
+            isBackspace: isBackspace,
+            isAction: isAction,
+          ),
         ),
       );
     }
@@ -219,21 +263,9 @@ class _IpAddressInputState extends State<IpAddressInput> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        buildRow([
-          makeButton('1'),
-          makeButton('2'),
-          makeButton('3'),
-        ]),
-        buildRow([
-          makeButton('4'),
-          makeButton('5'),
-          makeButton('6'),
-        ]),
-        buildRow([
-          makeButton('7'),
-          makeButton('8'),
-          makeButton('9'),
-        ]),
+        buildRow([makeButton('1'), makeButton('2'), makeButton('3')]),
+        buildRow([makeButton('4'), makeButton('5'), makeButton('6')]),
+        buildRow([makeButton('7'), makeButton('8'), makeButton('9')]),
         buildRow([
           makeButton('.', isAction: true),
           makeButton('0'),
@@ -253,12 +285,14 @@ class _IpAddressInputState extends State<IpAddressInput> {
     final Color keyColor = isBackspace
         ? theme.colorScheme.errorContainer.withValues(alpha: 0.3)
         : (isAction
-            ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5)
-            : theme.colorScheme.surfaceContainerLow);
+              ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5)
+              : theme.colorScheme.surfaceContainerLow);
 
     final Color textColor = isBackspace
         ? theme.colorScheme.onErrorContainer
-        : (isAction ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurface);
+        : (isAction
+              ? theme.colorScheme.onPrimaryContainer
+              : theme.colorScheme.onSurface);
 
     return Material(
       color: keyColor,
