@@ -91,10 +91,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: IpAddressInput(
-            onCompleted: (_) {},
-            hintText: '192.168.1.1',
-          ),
+          body: IpAddressInput(onCompleted: (_) {}, hintText: '192.168.1.1'),
         ),
       ),
     );
