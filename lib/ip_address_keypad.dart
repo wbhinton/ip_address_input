@@ -1,5 +1,5 @@
 /// A custom inline numeric keypad and text field designed for seamless IPv4 address entry on both mobile and custom landscape form factors.
-library ip_address_keypad;
+library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
