@@ -41,6 +41,7 @@ IpAddressInput(
   hintText: '10.0.0.1',
   initialValue: '192.168.1',
   showApModeButton: true, // Toggle the quick-link AP mode button (defaults to true)
+  apModeIpAddress: '192.168.4.1', // Custom IP address for the AP mode button (defaults to '10.0.0.1')
   onCompleted: (String ip) {
     print('Current IP input: $ip');
     // Perform connection or configuration updates

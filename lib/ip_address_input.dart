@@ -6,12 +6,14 @@ class IpAddressInput extends StatefulWidget {
   final String hintText;
   final String? initialValue;
   final bool showApModeButton;
+  final String apModeIpAddress;
 
   const IpAddressInput({
     required this.onCompleted,
     this.hintText = '10.0.0.1',
     this.initialValue,
     this.showApModeButton = true,
+    this.apModeIpAddress = '10.0.0.1',
     super.key,
   });
 
@@ -151,9 +153,9 @@ class _IpAddressInputState extends State<IpAddressInput> {
                   onTap: () {
                     HapticFeedback.mediumImpact();
                     setState(() {
-                      _controller.text = '10.0.0.1';
+                      _controller.text = widget.apModeIpAddress;
                     });
-                    widget.onCompleted('10.0.0.1');
+                    widget.onCompleted(widget.apModeIpAddress);
                   },
                   borderRadius: BorderRadius.circular(8),
                   child: Padding(
@@ -165,7 +167,7 @@ class _IpAddressInputState extends State<IpAddressInput> {
                         Icon(Icons.wifi_tethering, size: 16, color: theme.colorScheme.secondary),
                         const SizedBox(width: 8),
                         Text(
-                          'AP MODE (10.0.0.1)',
+                          'AP MODE (${widget.apModeIpAddress})',
                           style: TextStyle(
                             color: theme.colorScheme.secondary,
                             fontWeight: FontWeight.bold,

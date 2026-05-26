@@ -36,4 +36,29 @@ void main() {
     // Verify AP Mode button is not visible
     expect(find.text('AP MODE (10.0.0.1)'), findsNothing);
   });
+
+  testWidgets('IpAddressInput renders custom AP Mode IP address and triggers completion', (WidgetTester tester) async {
+    String completedIp = '';
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: IpAddressInput(
+            onCompleted: (ip) {
+              completedIp = ip;
+            },
+            apModeIpAddress: '192.168.4.1',
+          ),
+        ),
+      ),
+    );
+
+    // Verify custom AP Mode button text is visible
+    expect(find.text('AP MODE (192.168.4.1)'), findsOneWidget);
+
+    // Tap the button and verify onCompleted is triggered with the correct value
+    await tester.tap(find.text('AP MODE (192.168.4.1)'));
+    await tester.pump();
+
+    expect(completedIp, '192.168.4.1');
+  });
 }
