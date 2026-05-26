@@ -41,17 +41,25 @@ class IpAddressInput extends StatefulWidget {
 
 class _IpAddressInputState extends State<IpAddressInput> {
   late final TextEditingController _controller;
+  late final FocusNode _focusNode;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.initialValue ?? '');
+    _focusNode = FocusNode()..addListener(_onFocusChange);
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
     super.dispose();
+  }
+
+  void _onFocusChange() {
+    setState(() {});
   }
 
   void _handleKeyPress(String value) {
@@ -112,6 +120,7 @@ class _IpAddressInputState extends State<IpAddressInput> {
 
     final Widget inputField = TextFormField(
       controller: _controller,
+      focusNode: _focusNode,
       readOnly: true,
       showCursor: true,
       textAlign: TextAlign.center,
@@ -121,7 +130,7 @@ class _IpAddressInputState extends State<IpAddressInput> {
         letterSpacing: 1.2,
       ),
       decoration: InputDecoration(
-        hintText: widget.hintText,
+        hintText: _focusNode.hasFocus ? null : widget.hintText,
         prefixIcon: const Icon(Icons.dns_outlined),
         suffixIcon: _controller.text.isNotEmpty
             ? IconButton(

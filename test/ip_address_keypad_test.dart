@@ -84,4 +84,30 @@ void main() {
     expect(find.byType(Row), findsWidgets);
     expect(find.text('AP MODE (10.0.0.1)'), findsOneWidget);
   });
+
+  testWidgets('hintText disappears when the input field gets focus', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: IpAddressInput(
+            onCompleted: (_) {},
+            hintText: '192.168.1.1',
+          ),
+        ),
+      ),
+    );
+
+    // Hint text is visible initially
+    expect(find.text('192.168.1.1'), findsOneWidget);
+
+    // Focus the text field
+    final finder = find.byType(TextFormField);
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+
+    // Hint text should disappear
+    expect(find.text('192.168.1.1'), findsNothing);
+  });
 }
