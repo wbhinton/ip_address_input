@@ -21,8 +21,10 @@ Add `ip_address_keypad` to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  ip_address_keypad: ^1.0.0
+  ip_address_keypad: ^2.0.0
 ```
+
+Version 2 is built on [`material_ui`](https://pub.dev/packages/material_ui), so your app's `MaterialApp` must come from `material_ui` too. Apps still on the SDK's `package:flutter/material.dart` should stay on `ip_address_keypad: ^1.0.1`. Mixing the two makes the text field's `MaterialLocalizations` lookup fail.
 
 Import it in your Dart code:
 

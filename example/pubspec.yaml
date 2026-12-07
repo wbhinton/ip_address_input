@@ -3,12 +3,13 @@ description: Demonstrates how to use the ip_address_keypad package.
 publish_to: 'none'
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.0.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   ip_address_keypad:
     path: ../
 

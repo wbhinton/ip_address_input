@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ip_address_keypad/ip_address_keypad.dart';
 
@@ -107,4 +107,30 @@ void main() {
     // Hint text should disappear
     expect(find.text('192.168.1.1'), findsNothing);
   });
+
+  // Regression for 1.x: the field came from the SDK material library and
+  // threw in MaterialLocalizations.of under a material_ui MaterialApp,
+  // including with non-English localizations.
+  for (final locale in const [Locale('en'), Locale('de')]) {
+    testWidgets(
+      'builds under material_ui localizations (${locale.languageCode})',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            supportedLocales: const [Locale('en'), Locale('de')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: Scaffold(body: IpAddressInput(onCompleted: (_) {})),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(TextFormField), findsOneWidget);
+
+        await tester.tap(find.text('1'));
+        await tester.pump();
+        expect(find.widgetWithText(TextFormField, '1'), findsOneWidget);
+      },
+    );
+  }
 }
