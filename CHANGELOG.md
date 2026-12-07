@@ -1,3 +1,8 @@
+## 2.0.0
+
+* feat!: build on material_ui instead of the SDK material library
+* chore: release version 1.0.1 [skip ci]
+
 ## 1.0.1
 
 * chore: pull latest default branch in publish workflow to prevent non-fast-forward push errors
